@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Base Datos F1</title>
+</head>
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <div class="text-center mt-5">
+        <h1 >Página web dedicada a F1</h1>
+        <p class="lead">Equipos y pilotos de F1</p>
+    </div>
+    
+    <table>
+    <tr th:each="driver : ${drivers}">
+	    <td th:text="${driver.firstName}"></td>
+	    <td th:text="${driver.lastName}"></td>
+	</tr>
+    </table>
+	
+    
+
+    <div th:replace="fragments/footer :: footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

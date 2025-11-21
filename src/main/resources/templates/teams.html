@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Equipos F1</title>
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+<h1>Listado de equipos</h1>
+<table class="table table-striped">
+     <tr>
+      	<th scope="col">Nombre</th>
+     	<th scope="col">Ciudad</th>
+     	<th scope="col">Nacionalidad</th>
+      	<th scope="col">TeamPrincipal</th>
+      	<th scope="col">Número Carreras</th>
+      	<th scope="col">Número Podios</th>
+      	<th scope="col">Número Victorias</th>
+      	<th scope="col">Action</th>
+    </tr>
+    <tr th:each="team : ${teams}">
+        <td scope="row" th:text="${team.name}"></td>
+        <td scope="row" th:text="${team.city}"></td>
+        <td scope="row" th:text="${team.nationality}"></td>
+        <td scope="row" th:text="${team.teamPrincipal}"></td>
+        <td scope="row" th:text="${team.numRaces}"></td>
+        <td scope="row" th:text="${team.numPodiums}"></td>
+        <td scope="row" th:text="${team.numWins}"></td>
+        <td class="actions"><a th:href="@{/teams/edit/{id}(id=${team.id})}" class="btn btn-primary">Edit</a>   						
+							<a th:href="@{/teams/delete/{id}(id=${team.id})}" class="btn btn-danger">Delete</a>
+		</td>
+    </tr>    
+</table>
+<a th:href="@{/teams/new}" class="btn btn-success">Añadir nuevo</a>   
+<div th:replace="fragments/footer :: footer"></div>
+<br/>  
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
